@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
-import { ExternalLink, FolderGit2 } from 'lucide-react';
+import { ExternalLink, FolderGit2, Bot } from 'lucide-react';
 import { Github } from './Icons';
+import Reveal from './Reveal';
 
-export default function Projects() {
+export default function Projects({ onAskAI }) {
   const [filter, setFilter] = useState('all');
 
   const projects = [
@@ -79,7 +80,8 @@ export default function Projects() {
     <section id="projects" className="py-20 border-b border-zinc-900/80">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Heading */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4 text-left">
+        <Reveal variant="fade-up">
+          <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4 text-left">
           <div>
             <div className="flex items-center gap-2 mb-2">
               <span className="text-xs font-mono uppercase text-amber-400 tracking-widest font-semibold flex items-center gap-1.5">
@@ -117,23 +119,25 @@ export default function Projects() {
             ))}
           </div>
         </div>
+        </Reveal>
 
-        {/* Compact Responsive Project Grid - Perfectly tailored for 100% zoom laptops */}
+        {/* Compact Responsive Project Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 text-left">
-          {filteredProjects.map((project) => (
+          {filteredProjects.map((project, idx) => (
+            <Reveal key={project.id} variant="scale-in" delay={idx * 70} className="h-full">
             <div
-              key={project.id}
-              className={`rounded-2xl overflow-hidden bg-zinc-950/90 border border-zinc-850 ${project.borderGlow} transition-all duration-300 flex flex-col justify-between group shadow-lg hover:shadow-xl hover:-translate-y-1`}
+              className={`h-full rounded-2xl overflow-hidden bg-zinc-950/90 border border-zinc-850 ${project.borderGlow} transition-all duration-300 flex flex-col justify-between group shadow-lg hover:shadow-xl hover:-translate-y-1`}
             >
               <div>
-                {/* Clean Screenshot Banner - NO OVERLAY BADGE HIDING THE UI */}
-                <div className="relative h-42 sm:h-46 w-full overflow-hidden bg-black border-b border-zinc-900">
+                {/* Clean Screenshot Banner with consistent 16:10 aspect ratio */}
+                <div className="relative aspect-[16/10] w-full overflow-hidden bg-black border-b border-zinc-900">
                   <img
                     src={project.thumbnail}
                     alt={project.title}
-                    className="w-full h-full object-cover object-top group-hover:scale-104 transition-transform duration-500 ease-out"
+                    className="w-full h-full object-cover object-top group-hover:scale-[1.04] transition-transform duration-500 ease-out"
                     loading="lazy"
                   />
+                  <div className="pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-zinc-950/60 to-transparent" />
                 </div>
 
                 {/* Card Body - Streamlined Padding & Relocated Category Badge */}
@@ -172,14 +176,14 @@ export default function Projects() {
 
               {/* Actions Row - Always Visible & Never Clipped */}
               <div className="p-4 sm:p-5 pt-0">
-                <div className="pt-3 border-t border-zinc-900 flex items-center justify-between gap-2">
-                  <div className="flex items-center gap-2">
+                <div className="pt-3 border-t border-zinc-900 flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex flex-wrap items-center gap-2">
                     {project.liveUrl && (
                       <a
                         href={project.liveUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white hover:bg-zinc-200 text-black font-bold text-xs transition-colors shadow-sm cursor-pointer whitespace-nowrap"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white hover:bg-zinc-200 text-black font-bold text-xs transition-all active:scale-95 shadow-sm cursor-pointer whitespace-nowrap"
                       >
                         <ExternalLink className="w-3.5 h-3.5 flex-shrink-0" />
                         <span>Live Demo</span>
@@ -190,15 +194,32 @@ export default function Projects() {
                       href={project.githubUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-850 border border-zinc-750 hover:border-zinc-600 text-zinc-200 text-xs font-medium transition-colors cursor-pointer whitespace-nowrap"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-850 border border-zinc-750 hover:border-zinc-600 text-zinc-200 text-xs font-medium transition-all active:scale-95 cursor-pointer whitespace-nowrap"
                     >
                       <Github className="w-3.5 h-3.5 flex-shrink-0" />
                       <span>GitHub</span>
                     </a>
+
+                    {onAskAI && (
+                      <button
+                        type="button"
+                        onClick={() =>
+                          onAskAI(
+                            `Tell me about the architecture, tech choices, and real-world problem solved by the ${project.title} project.`
+                          )
+                        }
+                        className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-violet-950/70 hover:bg-violet-900/80 border border-violet-800/60 hover:border-violet-500 text-violet-300 hover:text-white text-xs font-mono font-medium transition-all active:scale-95 cursor-pointer whitespace-nowrap"
+                        title={`Ask AI Explorer about ${project.title}`}
+                      >
+                        <Bot className="w-3.5 h-3.5 text-violet-400" />
+                        <span>Ask AI</span>
+                      </button>
+                    )}
                   </div>
                 </div>
               </div>
             </div>
+            </Reveal>
           ))}
         </div>
       </div>

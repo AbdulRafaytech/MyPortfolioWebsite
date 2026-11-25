@@ -1,8 +1,8 @@
 import React, { useState, useEffect } from 'react';
-import { Terminal, Menu, X } from 'lucide-react';
+import { Terminal, Search, Menu, X } from 'lucide-react';
 import { Github, Linkedin } from './Icons';
 
-export default function Navbar({ onOpenTerminal }) {
+export default function Navbar({ onOpenTerminal, onOpenSearch }) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('hero');
@@ -80,13 +80,26 @@ export default function Navbar({ onOpenTerminal }) {
           })}
         </nav>
 
-        {/* Action Controls: Compact Terminal & Socials */}
+        {/* Action Controls: Search, Terminal & Socials */}
         <div className="hidden sm:flex items-center gap-2 flex-shrink-0">
+          {/* Smart Natural Language Search Palette Button */}
+          {onOpenSearch && (
+            <button
+              onClick={onOpenSearch}
+              className="flex items-center gap-1.5 text-xs font-mono font-medium px-2.5 py-1.5 rounded-lg bg-zinc-900/90 border border-zinc-750 hover:border-violet-500/80 text-zinc-300 hover:text-white transition-all cursor-pointer shadow-sm group"
+              title="Smart Search & Command Palette (Ctrl+J)"
+            >
+              <Search className="w-3.5 h-3.5 text-violet-400 group-hover:scale-110 transition-transform" />
+              <span className="hidden xl:inline">Search</span>
+              <kbd className="text-[10px] bg-zinc-800 text-zinc-400 px-1 py-0.5 rounded border border-zinc-700 ml-0.5">Ctrl+J</kbd>
+            </button>
+          )}
+
           {/* Terminal Console Button */}
           <button
             onClick={onOpenTerminal}
-            className="flex items-center gap-1.5 text-xs font-mono font-medium px-3 py-1.5 rounded-lg bg-zinc-900/90 border border-zinc-750 hover:border-emerald-500/80 text-zinc-200 hover:text-white transition-all cursor-pointer shadow-sm hover:shadow-emerald-500/10 group"
-            title="Open Interactive Terminal Console (Ctrl+K)"
+            className="flex items-center gap-1.5 text-xs font-mono font-medium px-2.5 py-1.5 rounded-lg bg-zinc-900/90 border border-zinc-750 hover:border-emerald-500/80 text-zinc-200 hover:text-white transition-all cursor-pointer shadow-sm hover:shadow-emerald-500/10 group"
+            title="Open Scripted Terminal Console (Ctrl+K)"
           >
             <Terminal className="w-3.5 h-3.5 text-emerald-400 group-hover:scale-110 transition-transform" />
             <span className="hidden xl:inline">Terminal</span>
@@ -128,7 +141,7 @@ export default function Navbar({ onOpenTerminal }) {
 
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
-        <div className="lg:hidden bg-[#0a0a0c] border-b border-zinc-800 px-6 py-5">
+        <div className="lg:hidden bg-[#0a0a0c]/95 backdrop-blur-xl border-b border-zinc-800 px-6 py-5 animate-fade-up">
           <div className="flex flex-col gap-3">
             {navLinks.map((link) => (
               <a
@@ -140,16 +153,29 @@ export default function Navbar({ onOpenTerminal }) {
                 {link.name}
               </a>
             ))}
-            <div className="pt-4 mt-2 border-t border-zinc-800 flex items-center justify-between">
-              <button
-                onClick={() => {
-                  setMobileMenuOpen(false);
-                  onOpenTerminal();
-                }}
-                className="flex items-center gap-2 text-xs font-mono text-zinc-200 py-2 px-3 rounded-lg bg-zinc-900 border border-zinc-700"
-              >
-                <Terminal className="w-3.5 h-3.5 text-indigo-400" /> Terminal Console
-              </button>
+            <div className="pt-4 mt-2 border-t border-zinc-800 flex flex-wrap items-center justify-between gap-2">
+              <div className="flex items-center gap-2">
+                {onOpenSearch && (
+                  <button
+                    onClick={() => {
+                      setMobileMenuOpen(false);
+                      onOpenSearch();
+                    }}
+                    className="flex items-center gap-1.5 text-xs font-mono text-violet-300 py-2 px-3 rounded-lg bg-zinc-900 border border-violet-800/60"
+                  >
+                    <Search className="w-3.5 h-3.5 text-violet-400" /> Search
+                  </button>
+                )}
+                <button
+                  onClick={() => {
+                    setMobileMenuOpen(false);
+                    onOpenTerminal();
+                  }}
+                  className="flex items-center gap-1.5 text-xs font-mono text-zinc-200 py-2 px-3 rounded-lg bg-zinc-900 border border-zinc-700"
+                >
+                  <Terminal className="w-3.5 h-3.5 text-emerald-400" /> Terminal
+                </button>
+              </div>
               <div className="flex items-center gap-2">
                 <a
                   href="https://github.com/AbdulRafaytech"

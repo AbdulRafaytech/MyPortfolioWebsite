@@ -7,7 +7,7 @@ export default function Experience() {
       company: 'FlyRank AI',
       companyUrl: 'https://flyrank.ai',
       role: 'Backend AI Engineering Intern',
-      period: 'Aug 2026 – Sep 2026',
+      period: 'Aug 2026 – Present',
       location: 'Remote',
       tag: 'Backend & AI Systems',
       statusNote: 'Industry Track · Letter in Progress',
@@ -51,6 +51,75 @@ export default function Experience() {
       ],
       skills: ['React 19', 'JavaScript (ES6+)', 'SaaS UI Architecture', 'State Management', 'Vercel Deployment'],
     },
+    {
+      company: 'CodeAlpha',
+      companyUrl: null,
+      role: 'Back End Developer Intern',
+      period: 'Aug 2026 – Present',
+      location: 'Remote',
+      tag: 'Backend Architecture',
+      statusNote: 'Verified Remote Internship',
+      logo: null,
+      initials: 'CA',
+      logoBg: 'bg-indigo-950/80 border border-indigo-700/60 text-indigo-300 shadow-md',
+      tagStyle: 'text-indigo-300 bg-indigo-950/70 border-indigo-800/80',
+      accentGlow: 'hover:border-indigo-500/60 hover:shadow-[0_10px_30px_-10px_rgba(99,102,241,0.25)]',
+      accentBar: 'bg-gradient-to-r from-indigo-500 via-violet-400 to-transparent',
+      bulletColor: 'text-indigo-400',
+      summary:
+        'Built modular server-side services, RESTful endpoint workflows, and relational data handling for full-stack web applications.',
+      contributions: [
+        'Implemented clean backend service layers and structured API routing.',
+        'Applied relational SQL querying and validation logic across core modules.',
+      ],
+      skills: ['Java Backend', 'Node.js', 'RESTful APIs', 'SQL'],
+    },
+    {
+      company: 'CodeAlpha',
+      companyUrl: null,
+      role: 'Frontend Developer Intern',
+      period: 'Aug 2026 – Present',
+      location: 'Remote',
+      tag: 'Frontend Engineering',
+      statusNote: 'Verified Remote Internship',
+      logo: null,
+      initials: 'CA',
+      logoBg: 'bg-cyan-950/80 border border-cyan-700/60 text-cyan-300 shadow-md',
+      tagStyle: 'text-cyan-300 bg-cyan-950/70 border-cyan-800/80',
+      accentGlow: 'hover:border-cyan-500/60 hover:shadow-[0_10px_30px_-10px_rgba(6,182,212,0.25)]',
+      accentBar: 'bg-gradient-to-r from-cyan-500 via-sky-400 to-transparent',
+      bulletColor: 'text-cyan-400',
+      summary:
+        'Developed responsive frontend components including the RTech Store interactive media archive with real-time category filtering.',
+      contributions: [
+        'Engineered responsive gallery grids and interactive lightbox previews in React.',
+        'Delivered production frontend builds with zero layout shifts on Vercel.',
+      ],
+      skills: ['React', 'JavaScript', 'Component Architecture', 'Responsive UI'],
+    },
+    {
+      company: 'HexSoftwares',
+      companyUrl: null,
+      role: 'Web Development Intern',
+      period: 'Aug 2026 – Present',
+      location: 'Remote',
+      tag: 'Web Engineering',
+      statusNote: 'Verified Remote Internship',
+      logo: null,
+      initials: 'HS',
+      logoBg: 'bg-violet-950/80 border border-violet-700/60 text-violet-300 shadow-md',
+      tagStyle: 'text-violet-300 bg-violet-950/70 border-violet-800/80',
+      accentGlow: 'hover:border-violet-500/60 hover:shadow-[0_10px_30px_-10px_rgba(124,58,237,0.25)]',
+      accentBar: 'bg-gradient-to-r from-violet-500 via-purple-400 to-transparent',
+      bulletColor: 'text-violet-400',
+      summary:
+        'Engineered responsive client interfaces and standard web components with cross-browser compatibility.',
+      contributions: [
+        'Built clean semantic HTML5/CSS3 layouts optimized for desktop and mobile viewports.',
+        'Implemented interactive client-side behaviors in modular JavaScript.',
+      ],
+      skills: ['HTML5', 'CSS3', 'JavaScript', 'Responsive Design'],
+    },
   ];
 
   return (
@@ -87,15 +156,21 @@ export default function Experience() {
                 {/* Header Row: Company Logo, Role & Period */}
                 <div className="flex items-start justify-between gap-3 pb-4 border-b border-zinc-900">
                   <div className="flex items-center gap-3.5">
-                    {/* Brand Logo Container */}
+                    {/* Brand Logo or Monogram Container */}
                     <div
                       className={`w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0 group-hover:scale-105 transition-transform duration-300 overflow-hidden ${exp.logoBg}`}
                     >
-                      <img
-                        src={exp.logo}
-                        alt={exp.logoAlt}
-                        className="w-full h-full object-contain rounded-lg"
-                      />
+                      {exp.logo ? (
+                        <img
+                          src={exp.logo}
+                          alt={exp.logoAlt}
+                          className="w-full h-full object-contain rounded-lg"
+                        />
+                      ) : (
+                        <span className="text-sm font-mono font-bold tracking-tight">
+                          {exp.initials}
+                        </span>
+                      )}
                     </div>
 
                     <div>
@@ -103,15 +178,21 @@ export default function Experience() {
                         {exp.role}
                       </h3>
                       <div className="flex items-center gap-2 mt-0.5">
-                        <a
-                          href={exp.companyUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="text-xs font-semibold text-zinc-200 hover:text-emerald-400 font-mono flex items-center gap-1 transition-colors group/link"
-                        >
-                          <span>{exp.company}</span>
-                          <ArrowUpRight className="w-3 h-3 text-zinc-500 group-hover/link:text-emerald-400 transition-colors" />
-                        </a>
+                        {exp.companyUrl ? (
+                          <a
+                            href={exp.companyUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="text-xs font-semibold text-zinc-200 hover:text-emerald-400 font-mono flex items-center gap-1 transition-colors group/link"
+                          >
+                            <span>{exp.company}</span>
+                            <ArrowUpRight className="w-3 h-3 text-zinc-500 group-hover/link:text-emerald-400 transition-colors" />
+                          </a>
+                        ) : (
+                          <span className="text-xs font-semibold text-zinc-200 font-mono">
+                            {exp.company}
+                          </span>
+                        )}
                         <span className="text-zinc-600 text-xs">•</span>
                         <span className="text-xs text-zinc-400 font-mono flex items-center gap-1">
                           <MapPin className="w-3 h-3 text-zinc-500" /> {exp.location}

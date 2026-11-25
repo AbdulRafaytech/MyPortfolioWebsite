@@ -17,8 +17,13 @@ export default function BackgroundFX() {
     };
     window.addEventListener('resize', handleResize);
 
-    // Dynamic constellation nodes
-    const nodeCount = Math.min(Math.floor(width / 26), 55);
+    const prefersReducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    const isMobile = width < 640;
+
+    // Dynamic constellation nodes (scaled down on mobile for performance)
+    const nodeCount = isMobile
+      ? Math.min(Math.floor(width / 35), 22)
+      : Math.min(Math.floor(width / 26), 55);
     const nodes = [];
     for (let i = 0; i < nodeCount; i++) {
       nodes.push({
@@ -33,7 +38,7 @@ export default function BackgroundFX() {
     }
 
     // Upward floating cosmic dust
-    const dustCount = 35;
+    const dustCount = isMobile ? 16 : 35;
     const dust = [];
     for (let i = 0; i < dustCount; i++) {
       dust.push({
@@ -166,7 +171,9 @@ export default function BackgroundFX() {
       }
 
       ctx.globalAlpha = 1;
-      animationFrameId = requestAnimationFrame(render);
+      if (!prefersReducedMotion) {
+        animationFrameId = requestAnimationFrame(render);
+      }
     };
 
     render();
@@ -174,7 +181,7 @@ export default function BackgroundFX() {
     return () => {
       window.removeEventListener('resize', handleResize);
       window.removeEventListener('mousemove', handleMouseMove);
-      cancelAnimationFrame(animationFrameId);
+      if (animationFrameId) cancelAnimationFrame(animationFrameId);
     };
   }, []);
 

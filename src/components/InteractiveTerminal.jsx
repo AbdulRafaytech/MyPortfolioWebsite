@@ -31,10 +31,11 @@ export default function InteractiveTerminal({ isOpen, onClose }) {
   if (!isOpen) return null;
 
   const quickCommands = [
-    { cmd: 'whoami', label: 'whoami', color: 'hover:border-amber-500/60 hover:text-amber-300' },
+    { cmd: 'about', label: 'about', color: 'hover:border-amber-500/60 hover:text-amber-300' },
     { cmd: 'skills', label: 'skills', color: 'hover:border-emerald-500/60 hover:text-emerald-300' },
     { cmd: 'projects', label: 'projects', color: 'hover:border-indigo-500/60 hover:text-indigo-300' },
-    { cmd: 'exp', label: 'exp', color: 'hover:border-teal-500/60 hover:text-teal-300' },
+    { cmd: 'experience', label: 'experience', color: 'hover:border-teal-500/60 hover:text-teal-300' },
+    { cmd: 'certs', label: 'certs', color: 'hover:border-purple-500/60 hover:text-purple-300' },
     { cmd: 'education', label: 'education', color: 'hover:border-sky-500/60 hover:text-sky-300' },
     { cmd: 'contact', label: 'contact', color: 'hover:border-rose-500/60 hover:text-rose-300' },
     { cmd: 'clear', label: 'clear', color: 'hover:border-zinc-500 hover:text-zinc-300' },
@@ -50,18 +51,20 @@ export default function InteractiveTerminal({ isOpen, onClose }) {
       case 'help':
         newHistory.push({
           text: `AVAILABLE COMMANDS:
-  whoami      - Developer positioning & biography
-  skills      - Technical skills, stack architecture & tooling
-  projects    - Production projects, live links & repos
-  exp         - Industry internships & verified deliveries
-  education   - Academic degree, NUML Lahore & CGPA
-  contact     - Direct WhatsApp, email, LinkedIn & GitHub
-  clear       - Clear screen
-  exit        - Close terminal`,
+  about / whoami  - Developer positioning & biography
+  skills          - Technical skills, stack architecture & tooling
+  projects        - Production projects, live links & repos
+  experience / exp- Industry internships & verified deliveries
+  certs           - Verified certifications & credentials
+  education       - Academic degree, NUML Lahore & CGPA
+  contact         - Direct WhatsApp, email, LinkedIn & GitHub
+  clear           - Clear screen
+  exit            - Close terminal`,
           type: 'help',
         });
         break;
 
+      case 'about':
       case 'whoami':
         newHistory.push({
           text: `● NAME        : Abdul Rafay
@@ -77,8 +80,8 @@ export default function InteractiveTerminal({ isOpen, onClose }) {
         newHistory.push({
           text: `STACK ARCHITECTURE:
   [LANGUAGES]    Java (OOP & Patterns), JavaScript (ES6+), Python, SQL, C++
-  [BACKEND]      Node.js, Express.js, RESTful APIs, JWT Auth, Middleware
-  [DATABASES]    MySQL Relational, MongoDB NoSQL, SQLite, Schema Normalization
+  [BACKEND]      Node.js, Express.js (learning), RESTful APIs, MySQL, SQLite
+  [DATABASES]    MySQL Relational, MongoDB (learning), Schema Normalization
   [FRONTEND]     React 19, Tailwind CSS v4, Responsive Architecture
   [DEVOPS/CLOUD] Vercel Deployment, Git/GitHub, Automated Workflows`,
           type: 'skills',
@@ -97,17 +100,39 @@ export default function InteractiveTerminal({ isOpen, onClose }) {
         });
         break;
 
+      case 'experience':
       case 'exp':
         newHistory.push({
           text: `VERIFIED INDUSTRY INTERNSHIPS:
-  1. FlyRank AI - Backend AI Engineering Intern (Aug 2026 – Sep 2026)
+  1. FlyRank AI - Backend AI Engineering Intern (Aug 2026 – Present)
      • Automated backend pipelines with Python scripts
      • Optimized server-side logic and structured REST API endpoints
 
-  2. InternGrow - Frontend Developer Intern (Aug 2026 – Oct 2026)
+  2. CodeAlpha - Back End Developer Intern (Aug 2026 – Present)
+     • Modular server-side services, RESTful endpoints & SQL data handling
+
+  3. CodeAlpha - Frontend Developer Intern (Aug 2026 – Present)
+     • Responsive React components & RTech Store interactive media archive
+
+  4. InternGrow - Frontend Developer Intern (Aug 2026 – Oct 2026)
      • Architected RTech SaaS Authentication system with OTP routing
-     • Built interactive HR Analytics dashboard and live deployed on Vercel`,
+     • Built interactive HR Analytics dashboard and live deployed on Vercel
+
+  5. HexSoftwares - Web Development Intern (Aug 2026 – Present)
+     • Responsive client interfaces & cross-browser web components`,
           type: 'exp',
+        });
+        break;
+
+      case 'certs':
+      case 'certifications':
+        newHistory.push({
+          text: `VERIFIED CERTIFICATIONS & TRAINING:
+  • Anthropic Academy : AI Fluency: Framework & Foundations
+  • Simplilearn       : ReactJS, JavaScript, Java OOP, Apache Maven, Frontend Dev
+  • Google Cloud      : Introduction to Generative AI (Course Completion Certificate via Simplilearn)
+  • Grow Together     : Soft Skills Bootcamp`,
+          type: 'education',
         });
         break;
 
@@ -168,7 +193,7 @@ export default function InteractiveTerminal({ isOpen, onClose }) {
       onClick={onClose}
     >
       <div
-        className="w-full max-w-2xl h-[520px] rounded-2xl border border-zinc-800 shadow-2xl flex flex-col bg-[#0b0f17] overflow-hidden"
+        className="w-full max-w-2xl h-[520px] max-h-[85dvh] rounded-2xl border border-zinc-800 shadow-2xl flex flex-col bg-[#0b0f17] overflow-hidden animate-fade-up"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Terminal Titlebar with macOS style dots */}

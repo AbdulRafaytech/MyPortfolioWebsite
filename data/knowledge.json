@@ -1,0 +1,150 @@
+{
+  "profile": {
+    "name": "Abdul Rafay",
+    "role": "Computer Science Undergraduate & Aspiring Full-Stack Developer",
+    "status": "Open for Software Engineering Internships & Projects (Remote & On-site)",
+    "location": "Lahore, Pakistan",
+    "email": "rafaydev7@gmail.com",
+    "linkedin": "https://www.linkedin.com/in/abdulrafaytech",
+    "github": "https://github.com/AbdulRafaytech",
+    "bio": "Computer Science undergraduate with a strong focus on backend systems, clean architecture, and modern full-stack development. Experienced in Java OOP, Python automation, Node.js backend services, and modern client interfaces built with React. Passionate about AI-assisted development workflows to accelerate system delivery with rigorous quality.",
+    "seniorityLevel": "Student / Intern level (not senior or lead; possesses strong engineering fundamentals, high learnability, and hands-on project delivery)"
+  },
+  "education": {
+    "degree": "Bachelor of Science in Computer Science (BSCS)",
+    "institution": "National University of Modern Languages (NUML), Lahore",
+    "timeline": "2024 – 2028 (Undergraduate, In Progress)",
+    "cgpa": "3.38 / 4.00"
+  },
+  "internships": [
+    {
+      "company": "FlyRank AI",
+      "role": "Backend AI Engineering Intern",
+      "period": "Aug 2026 – Present",
+      "location": "Remote",
+      "tag": "Backend & AI Systems",
+      "summary": "Engineered high-performance backend pipelines and automated AI development workflows. Integrated Python automation scripts, implemented server-side logic, and supported real-time system performance and API optimization.",
+      "skills": ["Python Automation", "AI Workflows", "Backend Systems", "API Integration", "Data Processing"]
+    },
+    {
+      "company": "InternGrow",
+      "role": "Frontend Developer Intern",
+      "period": "Aug 2026 – Oct 2026",
+      "location": "Remote",
+      "tag": "SaaS Client Architecture",
+      "summary": "Developed production-grade user interfaces for SaaS web applications using React. Implemented complete authentication systems, state management, responsive UI components, and real-time dashboard analytics.",
+      "skills": ["React 19", "JavaScript (ES6+)", "SaaS UI Architecture", "State Management", "Vercel Deployment"]
+    },
+    {
+      "company": "CodeAlpha",
+      "role": "Back End Developer Intern",
+      "period": "Aug 2026 – Present",
+      "location": "Remote",
+      "tag": "Backend Architecture",
+      "summary": "Built modular server-side services, RESTful endpoint workflows, and relational data handling for full-stack web applications.",
+      "skills": ["Java Backend", "Node.js", "RESTful APIs", "SQL"]
+    },
+    {
+      "company": "CodeAlpha",
+      "role": "Frontend Developer Intern",
+      "period": "Aug 2026 – Present",
+      "location": "Remote",
+      "tag": "Frontend Engineering",
+      "summary": "Developed responsive frontend components including the RTech Store interactive media archive with real-time category filtering.",
+      "skills": ["React", "JavaScript", "Component Architecture", "Responsive UI"]
+    },
+    {
+      "company": "HexSoftwares",
+      "role": "Web Development Intern",
+      "period": "Aug 2026 – Present",
+      "location": "Remote",
+      "tag": "Web Engineering",
+      "summary": "Engineered responsive client interfaces and standard web components with cross-browser compatibility.",
+      "skills": ["HTML5", "CSS3", "JavaScript", "Responsive Design"]
+    }
+  ],
+  "projects": [
+    {
+      "id": "ai-parking",
+      "title": "AI Smart Parking System",
+      "category": "ai",
+      "stack": ["Python", "OpenCV", "Deep Learning", "EasyOCR", "Flask API", "Streamlit", "SQLite3"],
+      "description": "Intelligent real-time vehicle license plate detection and parking bay allocation using multi-stage deep learning scanners and IP camera streams.",
+      "githubUrl": "https://github.com/AbdulRafaytech/AI-Powered-Smart-Parking-Management-System/tree/main/AI-Powered%20Smart%20Parking%20Management%20System",
+      "liveUrl": null
+    },
+    {
+      "id": "b2b-courier",
+      "title": "B2B Courier Dispatch & Fleet Settlement System",
+      "category": "backend",
+      "stack": ["Java OOP", "MySQL", "SQLite", "Fleet Routing", "COD Settlements", "Maven"],
+      "description": "Enterprise logistics management desktop engine for parcel assignment, fleet settlement reconciliation, rider tracking, and COD revenue auditing.",
+      "githubUrl": "https://github.com/AbdulRafaytech/courier-dispatch-fleet-settlement",
+      "liveUrl": null
+    },
+    {
+      "id": "saas-auth",
+      "title": "SaaS Authentication Module",
+      "category": "fullstack",
+      "stack": ["React", "JavaScript", "JWT Session Logic", "Protected Routes", "Tailwind CSS", "Vercel"],
+      "description": "Production-ready authentication system engineered at InternGrow with secure login, OTP verification, protected routes, and session timeout safeguards.",
+      "githubUrl": "https://github.com/AbdulRafaytech/InternGrow_RTechAuthenticationSystem",
+      "liveUrl": "https://intern-grow-r-tech-authentication-s.vercel.app"
+    },
+    {
+      "id": "rtech-hr",
+      "title": "RTech HR Analytics Dashboard",
+      "category": "fullstack",
+      "stack": ["React", "JavaScript", "Data Visualization", "State Management", "Vercel"],
+      "description": "Modern enterprise workforce portal featuring interactive attendance trend graphs, department analytics, employee lifecycle, and HR metrics.",
+      "githubUrl": "https://github.com/AbdulRafaytech/InternGrow_RTechHR_Dashboard",
+      "liveUrl": "https://intern-grow-r-tech-hr-dashboard.vercel.app/"
+    },
+    {
+      "id": "rtech-store",
+      "title": "RTech Store Image Archive",
+      "category": "frontend",
+      "stack": ["React", "JavaScript", "Responsive UI", "CSS Grid", "Vercel"],
+      "description": "Curated technology image archive and e-commerce showcase featuring category filtering, modular gallery cards, and high-performance client rendering.",
+      "githubUrl": "https://github.com/AbdulRafaytech/CodeAlpha_ImageGallery",
+      "liveUrl": "https://rtech-store-lovat.vercel.app/"
+    }
+  ],
+  "skills": {
+    "proficient": [
+      "Java (OOP & Patterns)",
+      "JavaScript (ES6+)",
+      "Python Automation",
+      "SQL (MySQL & SQLite)",
+      "C++ Foundations",
+      "React 19",
+      "Tailwind CSS v4",
+      "Node.js",
+      "RESTful APIs",
+      "Git & GitHub",
+      "Vercel",
+      "AI-Assisted Development"
+    ],
+    "learning": [
+      "Express.js (Currently Learning)",
+      "MongoDB (Currently Learning)"
+    ]
+  },
+  "certifications": [
+    "AI Fluency: Framework & Foundations (Anthropic Academy)",
+    "ReactJS for Beginners (Simplilearn)",
+    "JavaScript for Beginners (Simplilearn)",
+    "Intro to Front End Development (Simplilearn)",
+    "OOPs in Java (Simplilearn)",
+    "Learn Apache Maven Course (Simplilearn)",
+    "Introduction to Generative AI (Google Cloud & Simplilearn Course Completion - not official Google certification)",
+    "Grow Together Soft Skills Bootcamp"
+  ],
+  "contact": {
+    "email": "rafaydev7@gmail.com",
+    "phone": "+92 307 5468990",
+    "linkedin": "https://www.linkedin.com/in/abdulrafaytech",
+    "github": "https://github.com/AbdulRafaytech",
+    "location": "Lahore, Pakistan"
+  }
+}
