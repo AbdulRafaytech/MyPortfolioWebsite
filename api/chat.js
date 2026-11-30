@@ -197,7 +197,7 @@ function matchFallbackResponse(query = '') {
   // Experience / Internship query
   if (q.includes('intern') || q.includes('experience') || q.includes('work') || q.includes('flyrank') || q.includes('interngrow')) {
     return {
-      reply: "Rafay's verified remote engineering internships include:\n- **FlyRank AI** (Aug 2026 – Present): Backend AI Engineering Intern working on Python automation scripts, backend pipeline acceleration, and REST API optimization.\n- **InternGrow** (Aug 2026 – Oct 2026): Frontend Developer Intern architecting React 19 SaaS auth systems with OTP verification and the RTech HR dashboard.\n- **CodeAlpha** (Aug 2026 – Present): Back End Developer Intern & Frontend Developer Intern.\n- **HexSoftwares** (Aug 2026 – Present): Web Development Intern.",
+      reply: "Rafay's verified remote engineering internships include:\n- **FlyRank AI** (Aug 2026 – Present): Backend AI Engineering Intern working on Python automation scripts, backend pipeline acceleration, and REST API optimization.\n- **InternGrow** (Aug 2026 – Oct 2026): Frontend Developer Intern architecting React 19 SaaS auth systems with OTP verification and the RTech HR dashboard.",
       action: 'scroll:experience',
       fallback: true,
     };

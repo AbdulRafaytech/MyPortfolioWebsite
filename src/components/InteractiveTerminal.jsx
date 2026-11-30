@@ -108,18 +108,9 @@ export default function InteractiveTerminal({ isOpen, onClose }) {
      • Automated backend pipelines with Python scripts
      • Optimized server-side logic and structured REST API endpoints
 
-  2. CodeAlpha - Back End Developer Intern (Aug 2026 – Present)
-     • Modular server-side services, RESTful endpoints & SQL data handling
-
-  3. CodeAlpha - Frontend Developer Intern (Aug 2026 – Present)
-     • Responsive React components & RTech Store interactive media archive
-
-  4. InternGrow - Frontend Developer Intern (Aug 2026 – Oct 2026)
+  2. InternGrow - Frontend Developer Intern (Aug 2026 – Oct 2026)
      • Architected RTech SaaS Authentication system with OTP routing
-     • Built interactive HR Analytics dashboard and live deployed on Vercel
-
-  5. HexSoftwares - Web Development Intern (Aug 2026 – Present)
-     • Responsive client interfaces & cross-browser web components`,
+     • Built interactive HR Analytics dashboard and live deployed on Vercel`,
           type: 'exp',
         });
         break;
